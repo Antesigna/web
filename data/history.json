@@ -1,27 +1,7 @@
 {
-  "generated_at": "2026-12-02T14:01:11-05:00",
+  "generated_at": "2026-12-02T15:01:01-05:00",
   "total_raw_points": 2165,
   "hourly": [
-    {
-      "timestamp": "2026-09-03T15:03:00-04:00",
-      "cohort_rebalanced_at": "2026-08-31",
-      "cohort_rebalanced_timestamp": "2026-08-31T00:00:00-04:00",
-      "cohort_net_usd": 672956783.245392,
-      "gross_long_usd": 1476832835.519753,
-      "gross_short_usd": 803876052.274361,
-      "L_cohort_total": 5.6181,
-      "cohort_total_equity": 405955098.71982,
-      "cohort_num_wallets": 100,
-      "btc_net_usd": 237505771.643595,
-      "eth_net_usd": 180341473.550634,
-      "sol_net_usd": 53511737.798637,
-      "hype_net_usd": 75317489.196541,
-      "btc_conv": 0.42757,
-      "eth_conv": 0.498879,
-      "sol_conv": 0.615048,
-      "hype_conv": 0.294158,
-      "index_score": 0.321617
-    },
     {
       "timestamp": "2026-09-03T16:05:00-04:00",
       "cohort_rebalanced_at": "2026-08-31",
@@ -43301,49 +43281,29 @@
       "sol_conv": -0.0632,
       "hype_conv": -0.1375,
       "index_score": -0.394747
+    },
+    {
+      "timestamp": "2026-12-02T15:01:01-05:00",
+      "cohort_rebalanced_at": "2026-11-30",
+      "cohort_rebalanced_timestamp": "2026-11-30T13:02:19-05:00",
+      "cohort_net_usd": -257727132.6,
+      "gross_long_usd": 245058051.7,
+      "gross_short_usd": 502785184.3,
+      "L_cohort_total": 5.5423,
+      "cohort_total_equity": 134934053.93,
+      "cohort_num_wallets": 100,
+      "btc_net_usd": -64191823.14,
+      "eth_net_usd": -80766830.35,
+      "sol_net_usd": -10849440.0,
+      "hype_net_usd": -48580378.33,
+      "btc_conv": -0.0547,
+      "eth_conv": -0.3362,
+      "sol_conv": -0.097,
+      "hype_conv": -0.1682,
+      "index_score": -0.403541
     }
   ],
   "recent_24h": [
-    {
-      "timestamp": "2026-12-01T14:01:13-05:00",
-      "cohort_rebalanced_at": "2026-11-30",
-      "cohort_rebalanced_timestamp": "2026-11-30T13:02:19-05:00",
-      "cohort_net_usd": -262666002.6,
-      "gross_long_usd": 251031711.9,
-      "gross_short_usd": 513697714.5,
-      "L_cohort_total": 5.8353,
-      "cohort_total_equity": 131053182.87,
-      "cohort_num_wallets": 100,
-      "btc_net_usd": -65274734.22,
-      "eth_net_usd": -81372320.59,
-      "sol_net_usd": -11003074.77,
-      "hype_net_usd": -50353006.35,
-      "btc_conv": -0.1035,
-      "eth_conv": -0.3453,
-      "sol_conv": -0.1629,
-      "hype_conv": -0.2167,
-      "index_score": -0.418436
-    },
-    {
-      "timestamp": "2026-12-01T15:00:59-05:00",
-      "cohort_rebalanced_at": "2026-11-30",
-      "cohort_rebalanced_timestamp": "2026-11-30T13:02:19-05:00",
-      "cohort_net_usd": -261789012.17,
-      "gross_long_usd": 250422642.33,
-      "gross_short_usd": 512211654.5,
-      "L_cohort_total": 5.7883,
-      "cohort_total_equity": 131753643.66,
-      "cohort_num_wallets": 100,
-      "btc_net_usd": -65110259.35,
-      "eth_net_usd": -81300663.91,
-      "sol_net_usd": -10983928.49,
-      "hype_net_usd": -50115028.96,
-      "btc_conv": -0.0958,
-      "eth_conv": -0.343,
-      "sol_conv": -0.1539,
-      "hype_conv": -0.2068,
-      "index_score": -0.415616
-    },
     {
       "timestamp": "2026-12-01T16:00:49-05:00",
       "cohort_rebalanced_at": "2026-11-30",
@@ -43803,11 +43763,31 @@
       "sol_conv": -0.0632,
       "hype_conv": -0.1375,
       "index_score": -0.394747
+    },
+    {
+      "timestamp": "2026-12-02T15:01:01-05:00",
+      "cohort_rebalanced_at": "2026-11-30",
+      "cohort_rebalanced_timestamp": "2026-11-30T13:02:19-05:00",
+      "cohort_net_usd": -257727132.6,
+      "gross_long_usd": 245058051.7,
+      "gross_short_usd": 502785184.3,
+      "L_cohort_total": 5.5423,
+      "cohort_total_equity": 134934053.93,
+      "cohort_num_wallets": 100,
+      "btc_net_usd": -64191823.14,
+      "eth_net_usd": -80766830.35,
+      "sol_net_usd": -10849440.0,
+      "hype_net_usd": -48580378.33,
+      "btc_conv": -0.0547,
+      "eth_conv": -0.3362,
+      "sol_conv": -0.097,
+      "hype_conv": -0.1682,
+      "index_score": -0.403541
     }
   ],
   "date_range": {
-    "start": "2026-09-03T15:03:00-04:00",
-    "end": "2026-12-02T14:01:11-05:00"
+    "start": "2026-09-03T16:05:00-04:00",
+    "end": "2026-12-02T15:01:01-05:00"
   },
   "recorded": [
     {
@@ -84829,6 +84809,26 @@
       "sol_conv": -0.0632,
       "hype_conv": -0.1375,
       "index_score": -0.394747
+    },
+    {
+      "timestamp": "2026-12-02T15:01:01-05:00",
+      "cohort_rebalanced_at": "2026-11-30",
+      "cohort_rebalanced_timestamp": "2026-11-30T13:02:19-05:00",
+      "cohort_net_usd": -257727132.6,
+      "gross_long_usd": 245058051.7,
+      "gross_short_usd": 502785184.3,
+      "L_cohort_total": 5.5423,
+      "cohort_total_equity": 134934053.93,
+      "cohort_num_wallets": 100,
+      "btc_net_usd": -64191823.14,
+      "eth_net_usd": -80766830.35,
+      "sol_net_usd": -10849440.0,
+      "hype_net_usd": -48580378.33,
+      "btc_conv": -0.0547,
+      "eth_conv": -0.3362,
+      "sol_conv": -0.097,
+      "hype_conv": -0.1682,
+      "index_score": -0.403541
     }
   ],
   "modeled_intervals": [
