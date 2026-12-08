@@ -1,9 +1,12 @@
 /* ═══════════════════════════════════════════════════════════════════════════
    ANTESIGNA — front end
 
-   Reads two files written by the generator:
-     data/index_latest.json   current snapshot
-     data/history.json        rolling aggregate series
+   Reads five public aggregate files written by the generator:
+     data/index_latest.json          current snapshot
+     data/history.json               rolling aggregate series
+     data/cohort_profile.json        aggregate equity tiers
+     data/watch_activity.json        hourly Watch activity slots
+     data/cohort_change_latest.json  cohort lifecycle status
 
    Everything visible is derived from those at runtime. No figure and no
    sentence is hardcoded: the prose is produced by rule from the numbers
@@ -17,7 +20,7 @@
   var CFG = window.ANTESIGNA_CONFIG || {};
   var READ = window.ANTESIGNA_READ_LOGIC;
   var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var timers = [], refreshing = false;
+  var timers = [], refreshing = false, resizeTimer = null;
   var REFRESH_INTERVAL_MS = 5 * 60 * 1000;
 
   /* ── 0 · small helpers ─────────────────────────────────────────────── */
@@ -62,21 +65,46 @@
     var timeout = setTimeout(function () { controller.abort(); }, 20000);
     var options = { cache: "no-cache", signal: controller.signal };
     var bust = "?v=" + Math.floor(Date.now() / REFRESH_INTERVAL_MS);
-    Promise.all([
-      fetch("data/index_latest.json" + bust, options).then(okJson),
-      fetch("data/history.json" + bust, options).then(okJson),
-      fetch("data/proof_ledger.json" + bust, options).then(okJson),
-      fetch("data/cohort_profile.json" + bust, options).then(okJson),
-      fetch("data/watch_activity.json" + bust, options).then(okJson),
-      fetch("data/cohort_change_latest.json" + bust, options).then(okJson)
-    ]).then(function (r) {
-      RAW.index = r[0]; RAW.history = r[1]; RAW.ledger = r[2];
-      RAW.profile = r[3]; RAW.watch = r[4];
-      RAW.cohort = r[5];
-      derive();
-      render();
-      start();
-    }).catch(function (error) {
+    var load;
+    if (RAW.index) {
+      // Subsequent polls/tab-focuses check lightweight index_latest.json first
+      // and skip re-downloading 2.8+ MB history.json or wiping DOM state when
+      // generated_at has not changed.
+      load = fetch("data/index_latest.json" + bust, options).then(okJson).then(function (nextIndex) {
+        if (nextIndex && nextIndex.generated_at && nextIndex.generated_at === RAW.index.generated_at) {
+          return;
+        }
+        return Promise.all([
+          fetch("data/history.json" + bust, options).then(okJson),
+          fetch("data/cohort_profile.json" + bust, options).then(okJson),
+          fetch("data/watch_activity.json" + bust, options).then(okJson),
+          fetch("data/cohort_change_latest.json" + bust, options).then(okJson)
+        ]).then(function (r) {
+          RAW.index = nextIndex; RAW.history = r[0];
+          RAW.profile = r[1]; RAW.watch = r[2];
+          RAW.cohort = r[3];
+          derive();
+          render();
+          start();
+        });
+      });
+    } else {
+      load = Promise.all([
+        fetch("data/index_latest.json" + bust, options).then(okJson),
+        fetch("data/history.json" + bust, options).then(okJson),
+        fetch("data/cohort_profile.json" + bust, options).then(okJson),
+        fetch("data/watch_activity.json" + bust, options).then(okJson),
+        fetch("data/cohort_change_latest.json" + bust, options).then(okJson)
+      ]).then(function (r) {
+        RAW.index = r[0]; RAW.history = r[1];
+        RAW.profile = r[2]; RAW.watch = r[3];
+        RAW.cohort = r[4];
+        derive();
+        render();
+        start();
+      });
+    }
+    load.catch(function (error) {
       controller.abort();
       fail(error);
     }).finally(function () {
@@ -207,15 +235,11 @@
 
     /* chart series */
     var sel = (chartSource === "recorded" ? H : RAW.history.hourly).slice();
-    var M = 1e6, fmtDay = function (p) {
-      var d = new Date(p.timestamp);
-      return d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
-    };
+    var M = 1e6;
     SER = {
       rows: sel,
       modeledIntervals: READ.chartModeledIntervals(RAW.history),
       timestamps: sel.map(tstamp),
-      t: sel.map(fmtDay),
       days: sel.map(function (p) { return (now - tstamp(p)) / 864e5; }),
       signum: sel.map(function (p) { return p.index_score; }),
       net: sel.map(function (p) { return p.cohort_net_usd / M; }),
@@ -328,7 +352,7 @@
     var largest = EQUITY_TIERS.slice().sort(function (a, b) { return b.wallet_count - a.wallet_count; })[0];
     return "Signum is the Hundred’s aggregate lean—not a headcount or a single-market call. Today’s " +
       B(sgn(D.signum)) + " sits alongside " + B(shortCount + " net-short") + " and " + B(longCount +
-      " net-long") + ", plus " + B(flatCount + " near-flat") + " accounts (under $100K net). The largest equity tier is " + B(largest.label) + " with " +
+      " net-long") + ", plus " + B(flatCount + " near-flat") + " accounts (under $100K net). The largest equity tier is " + B(esc(largest.label)) + " with " +
       B(largest.wallet_count) + " accounts. Large long and short exposures can offset, leaving Signum near flat; " +
       '<a href="/method/">see how the measures differ →</a>';
   }
@@ -340,10 +364,10 @@
     out.push([hh, "Signum " + B(sgn(D.signum)) + " · net " + B(money(D.net)) + " · " + D.grossShortPct + "% of gross short"]);
     if (side.length > 1)
       out.push([hh, "Long in " + B(D.longMkts + " of " + D.marketsShown) + " markets — the " +
-        (D.net < 0 ? "net short" : "net long") + " sits in " + side[0][0] + " and " + side[1][0]]);
+        (D.net < 0 ? "net short" : "net long") + " sits in " + esc(side[0][0]) + " and " + esc(side[1][0])]);
     MOVERS.forEach(function (m) {
       if ((m[1] < 0 && m[2] >= 0) || (m[1] > 0 && m[2] <= 0))
-        out.push([hh, m[0] + " crossed " + (m[2] >= 0 ? "net long" : "net short") + ", " + B(money(m[2]))]);
+        out.push([hh, esc(m[0]) + " crossed " + (m[2] >= 0 ? "net long" : "net short") + ", " + B(money(m[2]))]);
     });
     return out.slice(0, 5);
   }
@@ -351,9 +375,10 @@
   /* ── 5 · charts ────────────────────────────────────────────────────── */
   function distSvg() {
     var W = 760, BASE = 58, BINS = 52, LO = D.lo, HI = D.hi, i, b;
+    var span = HI - LO || 1;
     var c = new Array(BINS).fill(0), src = D.dailyScores;
     for (i = 0; i < src.length; i++) {
-      b = Math.min(BINS - 1, Math.max(0, Math.floor(((src[i] - LO) / (HI - LO)) * BINS))); c[b]++;
+      b = Math.min(BINS - 1, Math.max(0, Math.floor(((src[i] - LO) / span) * BINS))); c[b]++;
     }
     var sm = c.map(function (_, i) {
       var t = 0, n = 0, k;
@@ -367,7 +392,7 @@
         '" height="' + h + '" fill="' + (mid < 0 ? "var(--short)" : "var(--long)") +
         '" fill-opacity="' + (0.28 + (sm[i] / peak) * 0.64).toFixed(2) + '"/>';
     }
-    var zx = ((0 - LO) / (HI - LO)) * W, mx = ((D.signum - LO) / (HI - LO)) * W;
+    var zx = ((0 - LO) / span) * W, mx = ((D.signum - LO) / span) * W;
     out += '<rect x="' + (zx - 0.5) + '" y="4" width="1" height="' + (BASE - 1) + '" fill="var(--ink2)" fill-opacity=".5"/>';
     out += '<rect x="' + (mx - 1.5) + '" y="0" width="3" height="' + (BASE + 4) + '" fill="var(--ink)"/>';
     return { svg: '<svg viewBox="-2 0 ' + (W + 4) + ' 66" shape-rendering="crispEdges" role="img" aria-label="Distribution of retained Signum observations in the rolling ' + D.publicWindowDays + '-day public window, with today marked.">' + out + "</svg>", pct: (mx / W) * 100, zpct: (zx / W) * 100 };
@@ -474,7 +499,7 @@
       [30, 60, PUBLIC_HISTORY_DAYS]
         .map(function (r) { return '<button data-r="' + r + '"' + (r === chartRange ? ' class="on"' : "") + ">" + r + "D</button>"; }).join("") +
       '</div></div>' +
-      '<div id="chart" tabindex="0" role="group" aria-label="Inspect chart using pointer or left and right arrow keys">' + chartSvg() + '</div><div id="chart-inspect" class="chart-inspect" aria-live="polite">Hover, tap, or use arrow keys to inspect an observation. Dollar tabs are in millions.</div><div id="clegend">' + chartLegend() + '</div>' +
+      '<div id="chart" tabindex="0" role="group" aria-label="Inspect chart using pointer or left and right arrow keys"></div><div id="chart-inspect" class="chart-inspect" aria-live="polite">Hover, tap, or use arrow keys to inspect an observation. Dollar tabs are in millions.</div><div id="clegend">' + chartLegend() + '</div>' +
       '</section>';
   }
 
@@ -918,9 +943,13 @@
     timers.forEach(clearInterval); timers = [];
     var cd = el("cd");
     function tick() {
-      var now = new Date(), nx = new Date(now); nx.setHours(now.getHours() + 1, 0, 5, 0);
-      var s = Math.max(0, Math.floor((nx - now) / 1000));
-      cd.textContent = reduced ? "NEXT " + two(nx.getHours()) + ":00"
+      var now = new Date();
+      var delayMs = READ && typeof READ.msUntilNextHourlyRefresh === "function"
+        ? READ.msUntilNextHourlyRefresh(now)
+        : Math.max(1000, (60 - now.getMinutes()) * 60000 - now.getSeconds() * 1000);
+      var nx = new Date(now.getTime() + delayMs);
+      var s = Math.max(0, Math.floor(delayMs / 1000));
+      cd.textContent = reduced ? "NEXT " + etTime(nx) + " ET"
         : "NEXT T−" + two(Math.floor(s / 60)) + ":" + two(s % 60);
     }
     if (D.ageMinutes > STALE_MINUTES) {
@@ -951,6 +980,10 @@
   });
   window.addEventListener("online", boot);
   window.addEventListener("resize", function () {
-    if (el("chart") && SER) el("chart").innerHTML = chartSvg();
+    if (resizeTimer) clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      resizeTimer = null;
+      if (el("chart") && SER && SER.rows) el("chart").innerHTML = chartSvg();
+    }, 100);
   });
 }());

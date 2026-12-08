@@ -8,10 +8,15 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=60, s-maxage=300, stale-while-revalidate=3600"
-        },
+        }
+      ]
+    },
+    {
+      "source": "/assets/(fonts|img)/(.*)",
+      "headers": [
         {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
         }
       ]
     },
@@ -35,8 +40,8 @@
           "value": "camera=(), microphone=(), geolocation=()"
         },
         {
-          "key": "Content-Security-Policy-Report-Only",
-          "value": "default-src 'self'; script-src 'self' 'sha256-OoYM9mBsb/bJapt/Qgfd0s9Ux344ylCT8kftBJyeUXo=' https://subscribe-forms.beehiiv.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://subscribe-forms.beehiiv.com; frame-src https://subscribe-forms.beehiiv.com https://embeds.beehiiv.com; form-action 'self' https://buy.stripe.com https://subscribe-forms.beehiiv.com; base-uri 'none'; object-src 'none'; frame-ancestors 'self'"
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' https://subscribe-forms.beehiiv.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://subscribe-forms.beehiiv.com; frame-src https://subscribe-forms.beehiiv.com https://embeds.beehiiv.com; form-action 'self' https://buy.stripe.com https://subscribe-forms.beehiiv.com; base-uri 'none'; object-src 'none'; frame-ancestors 'self'"
         }
       ]
     }
