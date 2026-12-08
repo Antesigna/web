@@ -5,6 +5,7 @@ window.ANTESIGNA_CONFIG = Object.freeze({
   telegramBot: "https://t.me/AntesignaSignalsBot",
   telegramSample: "https://t.me/AntesignaSignalsBot?start=sample_antesigna",
   telegramPublic: "https://t.me/AntesignaSignals",
+  billingPortal: "",
   xProfile: "https://x.com/Antesigna",
   supportEmail: "hyperindexapp@proton.me",
   newsletterFormId: "fa6d5ef3-8a87-400a-b01b-e8548352000e"

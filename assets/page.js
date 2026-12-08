@@ -91,21 +91,26 @@
     var cfg = window.ANTESIGNA_CONFIG || {};
     var status = document.getElementById("activationStatus");
     var publicLink = document.getElementById("publicTelegram");
-    if (cfg.telegramPublic) publicLink.href = cfg.telegramPublic;
+    if (cfg.telegramPublic && publicLink) publicLink.href = cfg.telegramPublic;
+    var billingLink = document.getElementById("billingPortalLink");
+    if (cfg.billingPortal && billingLink) {
+      billingLink.href = cfg.billingPortal;
+      billingLink.hidden = false;
+    }
     var sessionId = new URLSearchParams(window.location.search).get("session_id") || "";
     var match = sessionId.match(/^cs_(live|test)_([A-Za-z0-9]+)$/);
     if (!match || !cfg.telegramBot) {
-      status.textContent = "The secure activation reference is missing. Use the support fallback above.";
+      status.textContent = "The secure activation reference is missing. Use the support fallback below.";
       return;
     }
     var payload = (match[1] === "live" ? "l" : "t") + "_" + match[2];
     if (payload.length > 64) {
-      status.textContent = "This checkout reference needs manual activation. Use the support fallback above.";
+      status.textContent = "This checkout reference needs manual activation. Use the support fallback below.";
       return;
     }
     button.href = cfg.telegramBot + "?start=" + encodeURIComponent(payload);
     button.hidden = false;
-    status.textContent = "Use the same Telegram username you entered during checkout.";
+    status.textContent = "Your checkout is verified by this one-time link. If you entered a Telegram @username at checkout, open it from that same account.";
   }
 
   document.addEventListener("DOMContentLoaded", function () {
