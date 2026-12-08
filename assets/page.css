@@ -30,14 +30,12 @@
 .page-stat span{display:block;margin-top:3px;font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink2)}
 .status{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);padding:7px 10px;color:var(--ink2);font-size:10px;letter-spacing:.09em;text-transform:uppercase}
 .status i{display:block;width:7px;height:7px;background:var(--cyan)}
-.ledger-tools{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:18px 0}
 .ledger-table{width:100%;border:1px solid var(--line);overflow:auto}
 .ledger-table table{min-width:720px}
 .ledger-table th{top:auto}
 .ledger-table td:first-child{white-space:normal;min-width:160px}
 .badge{display:inline-block;border:1px solid var(--line);padding:2px 6px;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
 .badge.live{border-color:var(--cyan);color:var(--cyan)}
-.empty{border:1px solid var(--line);padding:24px;color:var(--ink2);line-height:1.7}
 .legal-note{margin-top:32px;padding:15px 17px;background:#0B0D19;border:1px solid var(--line);font-size:11.5px;color:var(--ink2);line-height:1.75}
 .page-foot{border-top:1px solid var(--line);background:var(--panel);padding:26px}
 .page-foot .inner{max-width:900px;margin:0 auto;color:var(--ink2);font-size:10.5px}

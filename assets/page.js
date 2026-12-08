@@ -37,9 +37,15 @@
         return response.json();
       })
       .then(function (record) {
+        var labels = {
+          deployed_auto: "automatic deployment",
+          deployed: "deployed",
+          provisional: "provisional",
+          restored: "restored"
+        };
         document.getElementById("cohortDate").textContent = record.effective_date;
         document.getElementById("cohortSize").textContent = record.cohort_size;
-        status.innerHTML = '<i></i> Latest refresh ' + esc(record.status);
+        status.innerHTML = '<i></i> Latest refresh ' + esc(labels[record.status] || record.status);
       })
       .catch(function () {
         status.textContent = "Public tracker status temporarily unavailable";
