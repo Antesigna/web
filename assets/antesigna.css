@@ -251,6 +251,9 @@ img{max-width:100%;display:block}
 .chart-state{font-size:10.5px;white-space:nowrap;color:var(--gold)}
 .positioning-chart .ctabs{gap:6px;margin-bottom:4px}
 .positioning-chart .tabs button{padding:5px 8px;letter-spacing:.05em;font-size:9.5px}
+.price-toggle{padding:5px 9px;border:1px solid var(--line);background:var(--well);font:600 9.5px/1.2 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink2);transition:border-color .12s,color .12s,background .12s}
+.price-toggle:hover{border-color:var(--gold);color:var(--ink)}
+.price-toggle.on{border-color:var(--gold);background:rgba(242,193,78,.16);color:var(--gold);box-shadow:inset 0 -2px var(--gold)}
 .positioning-chart .clegend{gap:6px 14px;font-size:9.5px}
 .chart-inspect{min-height:32px;padding:6px 0 2px;color:var(--ink2);font-size:11px;line-height:1.5;font-variant-numeric:tabular-nums}
 #chart{cursor:crosshair}
@@ -317,7 +320,29 @@ th.sorted button{color:var(--cyan)}
 th .arw{font-size:8.5px;opacity:.45}
 th.sorted .arw{opacity:1;color:var(--cyan)}
 td{padding:9px 12px;font-size:12.5px;font-variant-numeric:tabular-nums;text-align:right;border-bottom:1px solid rgba(29,32,54,.65);color:var(--ink2);white-space:nowrap}
-tbody tr:hover td{background:rgba(77,216,255,.035)}
+tbody tr.mkt-row{cursor:pointer}
+tbody tr:hover td{background:rgba(77,216,255,.045)}
+tbody tr.mkt-row.selected td{background:rgba(77,216,255,.10)}
+tbody tr.mkt-row .row-cue{display:inline-block;margin-left:6px;font-size:10px;color:var(--ink3);opacity:.45;transition:opacity .12s,color .12s}
+tbody tr.mkt-row:hover .row-cue,tbody tr.mkt-row.selected .row-cue{opacity:1;color:var(--cyan)}
+
+/* ── clickable Board market inspector drawer ── */
+.mkt-inspector{margin-bottom:14px;padding:16px 18px}
+.mkt-insp-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.mkt-insp-title{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.mkt-insp-title strong{font:700 18px/1 var(--mono);color:var(--ink)}
+.mkt-insp-title span.dn-sub{font:500 13.5px/1 var(--sans);color:var(--ink2)}
+.mkt-insp-actions{display:flex;align-items:center;gap:8px}
+.mkt-close{padding:5px 9px;border:1px solid var(--line2);background:var(--well);font:600 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+.mkt-close:hover{border-color:var(--cyan);color:var(--ink)}
+.mkt-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:12px 0 10px}
+.mkt-kpi{padding:8px 10px;border:1px solid var(--line);background:var(--well)}
+.mkt-kpi span{display:block;font:8.5px/1 var(--px);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:4px}
+.mkt-kpi b{font:600 14px/1.1 var(--mono);color:var(--ink)}
+#mkt-chart{cursor:crosshair;margin-top:4px}
+#mkt-chart svg{display:block;width:100%;height:auto}
+.mkt-insp-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:1px solid rgba(29,32,54,.8);font-size:11px;color:var(--ink2)}
+.mkt-insp-foot code{font-family:var(--mono);background:var(--well);border:1px solid var(--line);padding:1px 5px;color:var(--ink)}
 td.m{color:var(--ink);font-weight:700;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .m-name{font:400 11.5px/1 var(--sans);color:var(--ink3);margin-left:6px;font-weight:400;letter-spacing:0}
 .cls-pill{display:inline-block;font:8px/1 var(--px);letter-spacing:.05em;text-transform:uppercase;padding:2px 5px;margin-left:7px;border:1px solid var(--line2);color:var(--ink2);background:var(--well);vertical-align:1px}

@@ -17,6 +17,7 @@
   "use strict";
 
   var RAW = {}, D = {}, ASSETS = [], BOARD_ASSETS = [], CROSS_ASSET = null,
+    MARKET_SERIES = null, marketSeriesPromise = null,
     EQUITY_BUCKETS = [], POSITION_BUCKETS = [], EQUITY_TIERS = [],
     WATCH_ACTIVITY = {}, SER = {}, MOVERS = [];
   var CFG = window.ANTESIGNA_CONFIG || {};
@@ -45,6 +46,35 @@
     var a = Math.abs(m);
     if (a >= 1000) return "$" + (a / 1000).toFixed(2) + "B";
     return "$" + (a >= 100 ? a.toFixed(0) : a >= 10 ? a.toFixed(1) : a.toFixed(2)) + "M";
+  }
+  function fmtPrice(v) {
+    if (v === null || v === undefined || !isFinite(v)) return "—";
+    if (v >= 1000) return "$" + Math.round(v).toLocaleString("en-US");
+    if (v >= 10) return "$" + v.toFixed(2);
+    if (v >= 1) return "$" + v.toFixed(3);
+    return "$" + v.toFixed(4);
+  }
+  function fmtAxisPrice(v) {
+    if (v >= 10000) return "$" + (v / 1000).toFixed(1) + "K";
+    if (v >= 1000) return "$" + Math.round(v).toLocaleString("en-US");
+    if (v >= 10) return "$" + v.toFixed(1);
+    return "$" + v.toFixed(3);
+  }
+  function loadMarketSeries() {
+    if (MARKET_SERIES) return Promise.resolve(MARKET_SERIES);
+    if (marketSeriesPromise) return marketSeriesPromise;
+    var bust = "?v=" + Math.floor(Date.now() / REFRESH_INTERVAL_MS);
+    marketSeriesPromise = fetch("data/market_series.json" + bust, { cache: "no-cache" })
+      .then(okJson)
+      .then(function (data) {
+        if (data && data.schema_version === 1 && data.markets) MARKET_SERIES = data;
+        return MARKET_SERIES;
+      })
+      .catch(function () {
+        marketSeriesPromise = null;
+        return null;
+      });
+    return marketSeriesPromise;
   }
   function movementMoney(value) { return value === 0 ? "less than $0.5M" : money(value / 1e6); }
   function sgn(v, d) {
@@ -100,6 +130,7 @@
           RAW.index = nextIndex; RAW.history = r[0];
           RAW.profile = r[1]; RAW.watch = r[2];
           RAW.cohort = r[3]; RAW.crossAsset = r[4];
+          MARKET_SERIES = null; marketSeriesPromise = null;
           derive();
           render();
           start();
@@ -466,7 +497,8 @@
     return { svg: '<svg viewBox="-2 0 ' + (W + 4) + ' 66" shape-rendering="crispEdges" role="img" aria-label="Distribution of retained Signum observations in the rolling ' + D.publicWindowDays + '-day public window, with today marked.">' + out + "</svg>", pct: (mx / W) * 100, zpct: (zx / W) * 100 };
   }
 
-  var chartMode = "signum", chartRange = 30, chartSource = "reconstructed", chartGeom = null;
+  var chartMode = "signum", chartRange = 30, chartSource = "reconstructed",
+    chartGeom = null, showPriceOverlay = false;
   var MODES = {
     signum: { label: "Signum", zero: true, series: [["signum", "Signum", null]] },
     net: { label: "Net position", zero: true, series: [["net", "Net position", null]] },
@@ -478,7 +510,7 @@
   };
   function chartSvg() {
     var host = el("chart"), measured = host && host.getBoundingClientRect().width;
-    var M = MODES[chartMode], W = Math.max(280, measured || Math.min(1128, window.innerWidth - 52)), H = 240, PL = 54, PT = 20, PB = 26, i, k;
+    var M = MODES[chartMode], W = Math.max(280, measured || Math.min(1128, window.innerWidth - 52)), H = 240, PL = 54, PR = showPriceOverlay ? 52 : 0, PT = 20, PB = 26, i, k;
     var idx = [];
     for (i = 0; i < SER.days.length; i++) if (SER.days[i] <= chartRange) idx.push(i);
     if (idx.length < 2) idx = SER.days.map(function (_, i) { return i; });
@@ -488,20 +520,21 @@
     if (M.zero) { mn = Math.min(mn, 0); mx = Math.max(mx, 0); }
     var pad = (mx - mn) * 0.12 || 1; mn -= pad; mx += pad;
     var end = SER.timestamps[SER.timestamps.length - 1], start = end - chartRange * 864e5;
-    var Xtime = function (time) { return PL + READ.timeFraction(time, start, end) * (W - PL); };
+    var plotW = W - PL - PR;
+    var Xtime = function (time) { return PL + READ.timeFraction(time, start, end) * plotW; };
     var X = function (j) { return Xtime(SER.timestamps[idx[j]]); };
     var Y = function (v) { return PT + (1 - (v - mn) / (mx - mn)) * (H - PT - PB); };
-    chartGeom = { W: W, H: H, PL: PL, PT: PT, PB: PB, mn: mn, mx: mx, start: start, end: end, Xtime: Xtime, Y: Y };
+    chartGeom = { W: W, H: H, PL: PL, PR: PR, plotW: plotW, PT: PT, PB: PB, mn: mn, mx: mx, start: start, end: end, Xtime: Xtime, Y: Y };
     var s = "", z = Y(0);
 
     for (k = 0; k <= 3; k++) {
       var gv = mn + (mx - mn) * k / 3, gy = Y(gv);
-      s += '<rect x="' + PL + '" y="' + gy.toFixed(1) + '" width="' + (W - PL) + '" height="1" fill="#FFFFFF" fill-opacity=".045"/>';
+      s += '<rect x="' + PL + '" y="' + gy.toFixed(1) + '" width="' + plotW + '" height="1" fill="#FFFFFF" fill-opacity=".045"/>';
       s += '<text x="' + (PL - 8) + '" y="' + (gy + 3.5).toFixed(1) + '" text-anchor="end" fill="#717996" font-size="9.5" font-family="JetBrains Mono">' +
         (chartMode === "signum" ? gv.toFixed(2) : chartMode === "lev" ? gv.toFixed(1) + "×" : Math.round(gv)) + "</text>";
     }
     if (M.zero && z > PT && z < H - PB)
-      s += '<rect x="' + PL + '" y="' + (z - 0.5).toFixed(1) + '" width="' + (W - PL) + '" height="1" fill="var(--ink2)" fill-opacity=".48"/>';
+      s += '<rect x="' + PL + '" y="' + (z - 0.5).toFixed(1) + '" width="' + plotW + '" height="1" fill="var(--ink2)" fill-opacity=".48"/>';
 
     M.series.forEach(function (sp, si) {
       var key = sp[0], col = sp[2], d = "", simulated = chartSource !== "recorded";
@@ -512,15 +545,34 @@
         d += (gap ? " M" : " L") + X(j).toFixed(1) + "," + Y(SER[key][n]).toFixed(1);
       });
       if (col === null) {
-        s += '<defs><clipPath id="a' + si + '"><rect x="' + PL + '" y="0" width="' + (W - PL) + '" height="' + Math.max(0, z) + '"/></clipPath>' +
-          '<clipPath id="b' + si + '"><rect x="' + PL + '" y="' + z + '" width="' + (W - PL) + '" height="' + Math.max(0, H - z) + '"/></clipPath></defs>';
+        s += '<defs><clipPath id="a' + si + '"><rect x="' + PL + '" y="0" width="' + plotW + '" height="' + Math.max(0, z) + '"/></clipPath>' +
+          '<clipPath id="b' + si + '"><rect x="' + PL + '" y="' + z + '" width="' + plotW + '" height="' + Math.max(0, H - z) + '"/></clipPath></defs>';
         s += '<path d="' + d + '" fill="none" stroke="var(--long)" stroke-width="1.8" clip-path="url(#a' + si + ')"/>';
         s += '<path d="' + d + '" fill="none" stroke="var(--short)" stroke-width="1.8" clip-path="url(#b' + si + ')"/>';
       } else s += '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="1.8"/>';
     });
+    if (showPriceOverlay && MARKET_SERIES && MARKET_SERIES.prices && MARKET_SERIES.prices.BTC) {
+      var btcPts = MARKET_SERIES.prices.BTC.filter(function (pt) { return pt[0] >= start && pt[0] <= end; });
+      if (btcPts.length >= 2) {
+        var pVals = btcPts.map(function (pt) { return pt[1]; });
+        var pMn = Math.min.apply(null, pVals), pMx = Math.max.apply(null, pVals);
+        var pPad = (pMx - pMn) * 0.1 || pMn * 0.05 || 1;
+        pMn -= pPad; pMx += pPad;
+        var Yp = function (v) { return PT + (1 - (v - pMn) / (pMx - pMn)) * (H - PT - PB); };
+        var poly = btcPts.map(function (pt) {
+          return Xtime(pt[0]).toFixed(1) + "," + Yp(pt[1]).toFixed(1);
+        }).join(" ");
+        s += '<polyline class="price-overlay" fill="none" stroke="var(--gold)" stroke-width="1.3" stroke-opacity=".72" points="' + poly + '"/>';
+        [0, 1, 2, 3].forEach(function (step) {
+          var pv = pMn + (pMx - pMn) * step / 3;
+          s += '<text x="' + (W - 4) + '" y="' + (Yp(pv) + 3.5).toFixed(1) + '" text-anchor="end" fill="var(--gold)" fill-opacity=".8" font-size="9" font-family="JetBrains Mono">' +
+            fmtAxisPrice(pv) + "</text>";
+        });
+      }
+    }
     [0, 1 / 3, 2 / 3, 1].forEach(function (fraction, n) {
       var label = new Date(start + fraction * (end - start)).toLocaleDateString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric" });
-      s += '<text x="' + (PL + fraction * (W - PL)).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="' + (n === 0 ? "start" : n === 3 ? "end" : "middle") +
+      s += '<text x="' + (PL + fraction * plotW).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="' + (n === 0 ? "start" : n === 3 ? "end" : "middle") +
         '" fill="#717996" font-size="10" font-family="JetBrains Mono">' + label + "</text>";
     });
     var visibleModeled = SER.modeledIntervals.filter(function (interval) {
@@ -550,7 +602,9 @@
     var M = MODES[chartMode];
     return '<div class="clegend">' + M.series.map(function (s) {
       return '<span><i style="background:' + (s[2] || "var(--ink2)") + '"></i>' + s[1] + "</span>";
-    }).join("") + '<span>Gold dashes: rebalance</span></div>';
+    }).join("") +
+      (showPriceOverlay ? '<span><i style="background:var(--gold)"></i>BTC price (right axis)</span>' : "") +
+      '<span>Gold dashes: rebalance</span></div>';
   }
   function positioningChart() {
     return '<section class="positioning-chart" id="chartsec" aria-labelledby="positioning-title">' +
@@ -562,7 +616,7 @@
       '</div><div class="tabs" id="crange" aria-label="Chart time range">' +
       [30, 60, PUBLIC_HISTORY_DAYS]
         .map(function (r) { return '<button data-r="' + r + '"' + (r === chartRange ? ' class="on"' : "") + ">" + r + "D</button>"; }).join("") +
-      '</div></div>' +
+      '</div><button id="cprice" class="price-toggle' + (showPriceOverlay ? " on" : "") + '" aria-pressed="' + (showPriceOverlay ? "true" : "false") + '">+ BTC Price</button></div>' +
       '<div id="chart" tabindex="0" role="group" aria-label="Inspect chart using pointer or left and right arrow keys"></div><div id="chart-inspect" class="chart-inspect" aria-live="polite">Hover, tap, or use arrow keys to inspect an observation. Dollar tabs are in millions.</div><div id="clegend">' + chartLegend() + '</div>' +
       '</section>';
   }
@@ -642,7 +696,10 @@
   var sortKey = READ.DEFAULT_BOARD_SORT.key,
     sortDir = READ.DEFAULT_BOARD_SORT.direction,
     boardClass = "all",
-    boardQuery = "";
+    boardQuery = "",
+    selectedMarket = null,
+    marketChartDays = 30,
+    mktGeom = null;
 
   function filteredBoardAssets() {
     var q = boardQuery.trim().toLowerCase();
@@ -703,12 +760,162 @@
       var convCell = cv === null
         ? '<td class="mut">—</td>'
         : '<td class="' + (cv < 0 ? "dn" : cv > 0 ? "up" : "mut") + '">' + sgn(cv) + "</td>";
-      return '<tr><td class="m">' + esc(sym) + nameHtml + pillHtml + "</td>" +
+      var isSel = selectedMarket === sym;
+      return '<tr class="mkt-row' + (isSel ? " selected" : "") + '" data-mkt="' + esc(sym) + '" tabindex="0" role="button" aria-label="Inspect ' + esc(sym) + ' chart"><td class="m">' + esc(sym) + nameHtml + pillHtml + '<span class="row-cue" aria-hidden="true">↗</span></td>' +
         '<td class="mut">' + grossText(gross) + "</td>" +
         '<td class="' + (net < 0 ? "dn" : net > 0 ? "up" : "mut") + '">' + money(net) + "</td>" +
         '<td class="tilt-cell mut">' + sgn(tilt, 0) + '%<span class="tilt">' + bar + "</span></td>" +
         convCell + "<td>" + tr + "</td></tr>";
     }).join("");
+  }
+  function marketChartSvg(points, days) {
+    if (!points || points.length < 2) {
+      mktGeom = null;
+      return '<div class="chart-inspect">Additional hourly observations are accruing for this market. Live aggregate figures appear above.</div>';
+    }
+    var end = points[points.length - 1][0];
+    var start = end - days * 864e5;
+    var vis = points.filter(function (pt) { return pt[0] >= start; });
+    if (vis.length < 2) { vis = points; start = vis[0][0]; }
+    var host = el("mkt-chart"), measured = host && host.getBoundingClientRect().width;
+    var W = Math.max(280, measured || Math.min(1080, window.innerWidth - 76)), H = 200, PL = 56, PR = 58, PT = 16, PB = 24;
+    var plotW = W - PL - PR;
+    var nets = vis.map(function (pt) { return pt[1] / 1e6; });
+    var mn = Math.min.apply(null, nets.concat([0])), mx = Math.max.apply(null, nets.concat([0]));
+    var pad = (mx - mn) * 0.14 || 1; mn -= pad; mx += pad;
+    var X = function (t) { return PL + READ.timeFraction(t, start, end) * plotW; };
+    var Y = function (v) { return PT + (1 - (v - mn) / (mx - mn)) * (H - PT - PB); };
+    var z = Y(0), s = "";
+    for (var k = 0; k <= 3; k++) {
+      var gv = mn + (mx - mn) * k / 3, gy = Y(gv);
+      s += '<rect x="' + PL + '" y="' + gy.toFixed(1) + '" width="' + plotW + '" height="1" fill="#FFFFFF" fill-opacity=".045"/>';
+      s += '<text x="' + (PL - 8) + '" y="' + (gy + 3.5).toFixed(1) + '" text-anchor="end" fill="#717996" font-size="9.5" font-family="JetBrains Mono">' +
+        (gv < 0 ? MINUS : gv > 0 ? "+" : "") + "$" + Math.abs(gv).toFixed(Math.abs(gv) >= 10 ? 0 : 1) + "M</text>";
+    }
+    if (z > PT && z < H - PB) {
+      s += '<rect x="' + PL + '" y="' + (z - 0.5).toFixed(1) + '" width="' + plotW + '" height="1" fill="var(--ink2)" fill-opacity=".48"/>';
+    }
+    var d = "";
+    vis.forEach(function (pt, j) {
+      var gap = !j || (pt[0] - vis[j - 1][0]) > 24 * 36e5;
+      d += (gap ? " M" : " L") + X(pt[0]).toFixed(1) + "," + Y(pt[1] / 1e6).toFixed(1);
+    });
+    s += '<defs><clipPath id="ma"><rect x="' + PL + '" y="0" width="' + plotW + '" height="' + Math.max(0, z) + '"/></clipPath>' +
+      '<clipPath id="mb"><rect x="' + PL + '" y="' + z + '" width="' + plotW + '" height="' + Math.max(0, H - z) + '"/></clipPath></defs>';
+    s += '<path d="' + d + '" fill="none" stroke="var(--long)" stroke-width="1.9" clip-path="url(#ma)"/>';
+    s += '<path d="' + d + '" fill="none" stroke="var(--short)" stroke-width="1.9" clip-path="url(#mb)"/>';
+
+    var priced = vis.filter(function (pt) { return pt[2] !== null && pt[2] > 0; });
+    if (priced.length >= 2) {
+      var pVals = priced.map(function (pt) { return pt[2]; });
+      var pMn = Math.min.apply(null, pVals), pMx = Math.max.apply(null, pVals);
+      var pPad = (pMx - pMn) * 0.1 || pMn * 0.05 || 1;
+      pMn -= pPad; pMx += pPad;
+      var Yp = function (v) { return PT + (1 - (v - pMn) / (pMx - pMn)) * (H - PT - PB); };
+      var poly = priced.map(function (pt) { return X(pt[0]).toFixed(1) + "," + Yp(pt[2]).toFixed(1); }).join(" ");
+      s += '<polyline fill="none" stroke="var(--gold)" stroke-width="1.4" stroke-opacity=".82" points="' + poly + '"/>';
+      [0, 1, 2, 3].forEach(function (step) {
+        var pv = pMn + (pMx - pMn) * step / 3;
+        s += '<text x="' + (W - 4) + '" y="' + (Yp(pv) + 3.5).toFixed(1) + '" text-anchor="end" fill="var(--gold)" fill-opacity=".85" font-size="9" font-family="JetBrains Mono">' +
+          fmtAxisPrice(pv) + "</text>";
+      });
+    }
+    [0, 1 / 3, 2 / 3, 1].forEach(function (fraction, n) {
+      var label = new Date(start + fraction * (end - start)).toLocaleDateString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric" });
+      s += '<text x="' + (PL + fraction * plotW).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="' + (n === 0 ? "start" : n === 3 ? "end" : "middle") +
+        '" fill="#717996" font-size="9.5" font-family="JetBrains Mono">' + label + "</text>";
+    });
+    s += '<line id="mkt-xhair" x1="-10" y1="' + PT + '" x2="-10" y2="' + (H - PB) + '" stroke="var(--cyan)" stroke-width="1" opacity="0" pointer-events="none"/>';
+    s += '<circle id="mkt-xdot" cx="-10" cy="-10" r="3.5" fill="var(--cyan)" stroke="var(--void)" stroke-width="1.5" opacity="0" pointer-events="none"/>';
+    mktGeom = { W: W, PL: PL, plotW: plotW, start: start, end: end, X: X, Y: Y, vis: vis };
+    return '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Net positioning and reference price history.">' + s + "</svg>";
+  }
+  function renderMarketInspector() {
+    var host = el("market-inspector");
+    if (!host) return;
+    if (!selectedMarket) {
+      host.hidden = true;
+      host.innerHTML = "";
+      return;
+    }
+    var row = BOARD_ASSETS.filter(function (a) { return a[0] === selectedMarket; })[0];
+    if (!row) {
+      selectedMarket = null;
+      host.hidden = true;
+      host.innerHTML = "";
+      return;
+    }
+    var sym = row[0], net = row[1], tilt = row[2], tr = row[3], cv = row[4], gross = row[5], cls = row[6], display = row[7];
+    var seriesEntry = MARKET_SERIES && MARKET_SERIES.markets && MARKET_SERIES.markets[sym];
+    var pts = seriesEntry ? seriesEntry.points : null;
+    var latestPx = pts && pts.length ? pts[pts.length - 1][2] : null;
+    var chartBody = MARKET_SERIES
+      ? marketChartSvg(pts, marketChartDays)
+      : '<div class="chart-inspect">Loading positioning and price history…</div>';
+
+    host.hidden = false;
+    host.innerHTML =
+      '<div class="mkt-insp-head"><div class="mkt-insp-title">' +
+      '<strong>' + esc(sym) + '</strong>' +
+      (display && display !== sym ? '<span class="dn-sub">' + esc(display) + '</span>' : "") +
+      '<span class="cls-pill ' + esc(cls) + '">' + esc(CLASS_LABELS[cls] || cls) + '</span></div>' +
+      '<div class="mkt-insp-actions"><div class="tabs" id="mrange" aria-label="Market chart range">' +
+      [30, 90].map(function (r) { return '<button data-mr="' + r + '"' + (r === marketChartDays ? ' class="on"' : "") + ">" + r + "D</button>"; }).join("") +
+      '</div><button class="mkt-close" id="mkt-close" aria-label="Close market chart">× Close</button></div></div>' +
+      '<div class="mkt-kpis">' +
+      '<div class="mkt-kpi"><span>Net exposure</span><b class="n ' + (net < 0 ? "dn" : "up") + '">' + money(net) + '</b></div>' +
+      '<div class="mkt-kpi"><span>Gross notional</span><b class="n">' + grossText(gross) + '</b></div>' +
+      '<div class="mkt-kpi"><span>Tilt</span><b class="n">' + sgn(tilt, 0) + '%</b></div>' +
+      '<div class="mkt-kpi"><span>Conviction</span><b class="n ' + (cv === null ? "mut" : cv < 0 ? "dn" : "up") + '">' + (cv === null ? "—" : sgn(cv)) + '</b></div>' +
+      '<div class="mkt-kpi"><span>Active traders</span><b class="n">' + tr + '</b></div>' +
+      '<div class="mkt-kpi"><span>Reference mark</span><b class="n" style="color:var(--gold)">' + fmtPrice(latestPx) + '</b></div>' +
+      '</div>' +
+      '<div id="mkt-chart">' + chartBody + '</div>' +
+      '<div id="mkt-inspect" class="chart-inspect" aria-live="polite">Hover or tap chart to inspect net positioning vs. reference price. Left axis: Net ($M). Right axis: Price (gold).</div>' +
+      '<div class="mkt-insp-foot"><span>In Telegram: <code>/read ' + esc(sym) + '</code> · <code>/watch ' + esc(sym) + '</code></span>' +
+      '<a href="' + esc(CFG.telegramBot || "https://t.me/AntesignaSignalsBot") + '" target="_blank" rel="noopener">Open @AntesignaSignalsBot →</a></div>';
+
+    var closeBtn = el("mkt-close");
+    if (closeBtn) {
+      closeBtn.addEventListener("click", function () {
+        selectedMarket = null;
+        renderMarketInspector();
+        el("tbody").innerHTML = boardRows();
+      });
+    }
+    var mrange = el("mrange");
+    if (mrange) {
+      mrange.addEventListener("click", function (e) {
+        var b = e.target.closest("button[data-mr]"); if (!b) return;
+        marketChartDays = +b.getAttribute("data-mr");
+        renderMarketInspector();
+      });
+    }
+    var mchart = el("mkt-chart");
+    if (mchart && mktGeom && mktGeom.vis && mktGeom.vis.length >= 2) {
+      function inspectMkt(e) {
+        var svg = mchart.querySelector("svg");
+        if (!svg || !mktGeom) return;
+        var box = svg.getBoundingClientRect();
+        var frac = ((e.clientX - box.left) / box.width * mktGeom.W - mktGeom.PL) / mktGeom.plotW;
+        var wanted = mktGeom.start + Math.max(0, Math.min(1, frac)) * (mktGeom.end - mktGeom.start);
+        var best = mktGeom.vis[0];
+        mktGeom.vis.forEach(function (pt) { if (Math.abs(pt[0] - wanted) < Math.abs(best[0] - wanted)) best = pt; });
+        var x = mktGeom.X(best[0]), y = mktGeom.Y(best[1] / 1e6);
+        var line = el("mkt-xhair"), dot = el("mkt-xdot");
+        if (line) { line.setAttribute("x1", x.toFixed(1)); line.setAttribute("x2", x.toFixed(1)); line.setAttribute("opacity", "0.75"); }
+        if (dot) { dot.setAttribute("cx", x.toFixed(1)); dot.setAttribute("cy", y.toFixed(1)); dot.setAttribute("opacity", "1"); }
+        el("mkt-inspect").textContent = chartTime(best[0]) + " ET · Net " + money(best[1] / 1e6) +
+          (best[2] !== null ? " · Mark " + fmtPrice(best[2]) : "") + " · " + best[3] + " traders";
+      }
+      mchart.addEventListener("pointermove", inspectMkt);
+      mchart.addEventListener("pointerdown", inspectMkt);
+      mchart.addEventListener("pointerleave", function () {
+        var line = el("mkt-xhair"), dot = el("mkt-xdot");
+        if (line) line.setAttribute("opacity", "0");
+        if (dot) dot.setAttribute("opacity", "0");
+      });
+    }
   }
   function grossText(gross) {
     if (gross === null || gross === undefined) return "—";
@@ -913,9 +1120,10 @@
       '.</div>' +
       '<div class="board-controls">' + boardClassTabs() +
       '<input id="board-search" class="board-search" type="search" value="' + esc(boardQuery) + '" placeholder="Filter ticker or name…" aria-label="Filter markets by ticker or name"></div>' +
+      '<div id="market-inspector" class="mkt-inspector hud-card" hidden></div>' +
       '<div class="tw"><table><thead id="bhead">' + boardHeadHtml() + '</thead><tbody id="tbody">' + boardRows() + "</tbody></table></div>" +
       '<div class="bfoot"><span id="bcount">' + filteredBoardAssets().length + ' of ' + totalMarkets + ' tracked markets shown</span>' +
-      '<span>Click any column header to sort · refreshed hourly</span></div></section></div>' +
+      '<span>Click any row to chart positioning vs. price · refreshed hourly</span></div></section></div>' +
 
       '<div class="wrap"><section class="sec" id="hundred"><div class="shead"><h2><span class="sec-idx">05</span>The Hundred</h2>' +
       '<div class="tabs" id="htabs"><button class="on" data-h="size">By size</button><button data-h="trader">By trader</button></div></div>' +
@@ -1020,16 +1228,22 @@
       var firstVisible = SER.days.findIndex(function (age) { return age <= chartRange; });
       inspected = Math.max(Math.max(0, firstVisible), Math.min(SER.rows.length - 1, index));
       var p = SER.rows[inspected];
+      var extraPrice = "";
+      if (showPriceOverlay && MARKET_SERIES && MARKET_SERIES.prices && MARKET_SERIES.prices.BTC && MARKET_SERIES.prices.BTC.length) {
+        var t = SER.timestamps[inspected], bestPt = MARKET_SERIES.prices.BTC[0];
+        MARKET_SERIES.prices.BTC.forEach(function (pt) { if (Math.abs(pt[0] - t) < Math.abs(bestPt[0] - t)) bestPt = pt; });
+        if (Math.abs(bestPt[0] - t) <= 12 * 36e5) extraPrice = " · BTC " + fmtPrice(bestPt[1]);
+      }
       el("chart-inspect").textContent = chartTime(p.timestamp) + " ET · " +
         MODES[chartMode].series.map(function (sp) { return sp[1] + ": " + SER[sp[0]][inspected].toFixed(chartMode === "signum" ? 4 : 2) + (chartMode === "lev" ? "×" : chartMode === "signum" ? "" : "M"); }).join(" · ") +
-        " · cohort " + (p.cohort_rebalanced_at || "date unrecorded");
+        extraPrice + " · cohort " + (p.cohort_rebalanced_at || "date unrecorded");
       updateCrosshair(inspected);
     }
     function inspectPointer(e) {
       var svg = this.querySelector("svg");
-      if (!svg) return;
+      if (!svg || !chartGeom) return;
       var box = svg.getBoundingClientRect(), width = svg.viewBox.baseVal.width;
-      var fraction = ((e.clientX - box.left) / box.width * width - 54) / (width - 54);
+      var fraction = ((e.clientX - box.left) / box.width * width - chartGeom.PL) / chartGeom.plotW;
       var end = SER.timestamps[SER.timestamps.length - 1], wanted = end - (1 - fraction) * chartRange * 864e5;
       var nearest = 0;
       SER.timestamps.forEach(function (time, index) { if (Math.abs(time - wanted) < Math.abs(SER.timestamps[nearest] - wanted)) nearest = index; });
@@ -1053,6 +1267,23 @@
       [].forEach.call(this.querySelectorAll("button"), function (x) { x.classList.toggle("on", x === b); });
       el("chart").innerHTML = chartSvg(); el("clegend").innerHTML = chartLegend();
     });
+    var cprice = el("cprice");
+    if (cprice) {
+      cprice.addEventListener("click", function () {
+        showPriceOverlay = !showPriceOverlay;
+        cprice.classList.toggle("on", showPriceOverlay);
+        cprice.setAttribute("aria-pressed", showPriceOverlay ? "true" : "false");
+        if (showPriceOverlay && !MARKET_SERIES) {
+          loadMarketSeries().then(function () {
+            el("chart").innerHTML = chartSvg();
+            el("clegend").innerHTML = chartLegend();
+          });
+        } else {
+          el("chart").innerHTML = chartSvg();
+          el("clegend").innerHTML = chartLegend();
+        }
+      });
+    }
 
     function refreshBoard() {
       el("bhead").innerHTML = boardHeadHtml();
@@ -1103,6 +1334,31 @@
       sortKey = k;
       refreshBoard();
     });
+    function selectMarketRow(sym) {
+      selectedMarket = (selectedMarket === sym) ? null : sym;
+      el("tbody").innerHTML = boardRows();
+      renderMarketInspector();
+      if (selectedMarket && !MARKET_SERIES) {
+        loadMarketSeries().then(function () { renderMarketInspector(); });
+      }
+      if (selectedMarket) {
+        var insp = el("market-inspector");
+        if (insp && typeof insp.scrollIntoView === "function") {
+          insp.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "nearest" });
+        }
+      }
+    }
+    el("tbody").addEventListener("click", function (e) {
+      var tr = e.target.closest("tr[data-mkt]"); if (!tr) return;
+      selectMarketRow(tr.getAttribute("data-mkt"));
+    });
+    el("tbody").addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      var tr = e.target.closest("tr[data-mkt]"); if (!tr) return;
+      e.preventDefault();
+      selectMarketRow(tr.getAttribute("data-mkt"));
+    });
+    if (selectedMarket) renderMarketInspector();
 
     el("htabs").addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return;
@@ -1201,6 +1457,13 @@
       tick();
       if (!reduced) timers.push(setInterval(tick, 1000));
     }
+    loadMarketSeries().then(function () {
+      if (showPriceOverlay && el("chart")) {
+        el("chart").innerHTML = chartSvg();
+        el("clegend").innerHTML = chartLegend();
+      }
+      if (selectedMarket) renderMarketInspector();
+    });
     if (reduced) return;
 
     var ul = el("lu");
