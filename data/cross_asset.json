@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-12T15:01:09-05:00",
-  "hip3_observed_at": "2026-12-12T19:20:04+00:00",
+  "generated_at": "2026-12-12T16:00:53-05:00",
+  "hip3_observed_at": "2026-12-12T20:20:04+00:00",
   "privacy": "aggregate_cross_asset_k3",
   "accounts_observed": 100,
   "active_accounts": 35,
@@ -9,15 +9,15 @@
     {
       "asset_class": "crypto",
       "label": "Crypto",
-      "net_usd": -98089588.62,
-      "gross_usd": 681760549.87,
-      "tilt": -0.1439,
+      "net_usd": -99752808.05,
+      "gross_usd": 683554826.73,
+      "tilt": -0.1459,
       "markets_shown": 42
     },
     {
       "asset_class": "equities",
       "label": "Equities",
-      "net_usd": 74725000,
+      "net_usd": 74700000,
       "gross_usd": 99775000,
       "tilt": 0.7488,
       "markets_shown": 13
@@ -33,9 +33,9 @@
     {
       "asset_class": "pre_ipo",
       "label": "Pre-IPO",
-      "net_usd": 2100000,
+      "net_usd": 2125000,
       "gross_usd": 13025000,
-      "tilt": 0.1618,
+      "tilt": 0.1622,
       "markets_shown": 2
     },
     {
@@ -43,21 +43,21 @@
       "label": "FX & Rates",
       "net_usd": -100000,
       "gross_usd": 2150000,
-      "tilt": -0.043,
+      "tilt": -0.0429,
       "markets_shown": 0
     }
   ],
   "combined": {
-    "net_usd": -1450000,
-    "gross_usd": 816800000,
-    "tilt": -0.0018
+    "net_usd": -3125000,
+    "gross_usd": 818575000,
+    "tilt": -0.0038
   },
   "markets": [
     {
       "asset": "SP500",
       "display_name": "S&P 500",
       "asset_class": "equities",
-      "net_usd": 47975000,
+      "net_usd": 47950000,
       "gross_usd": 49400000,
       "tilt": 0.97,
       "position_count": 6
@@ -94,7 +94,7 @@
       "display_name": "Anthropic",
       "asset_class": "pre_ipo",
       "net_usd": -800000,
-      "gross_usd": 8050000,
+      "gross_usd": 8025000,
       "tilt": -0.1,
       "position_count": 6
     },
@@ -111,7 +111,7 @@
       "asset": "SPCX",
       "display_name": "SpaceX",
       "asset_class": "pre_ipo",
-      "net_usd": 2900000,
+      "net_usd": 2925000,
       "gross_usd": 5000000,
       "tilt": 0.58,
       "position_count": 6
