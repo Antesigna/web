@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-15T17:00:50-05:00",
+  "generated_at": "2026-12-15T18:00:36-05:00",
   "ledger_launched_at": "2026-07-21T10:00:00-04:00",
   "timezone": "America/New_York",
   "snapshot_hours_et": [
@@ -9,6 +9,20 @@
   ],
   "disclosure": "Entries before the ledger launch appear in the archive from recorded hourly aggregate history. Positioning data is descriptive, not predictive. Watch notifications are private and are not part of the public Ledger.",
   "snapshots": [
+    {
+      "observed_at": "2026-12-15T18:00:35-05:00",
+      "backfilled": false,
+      "signum": -0.147637,
+      "restated": false,
+      "regime": "Net Short",
+      "net_usd": -135266214.15,
+      "gross_usd": 791016010.45,
+      "short_share": 0.5855,
+      "btc_net_usd": -21848379.17,
+      "eth_net_usd": -48460213.62,
+      "sol_net_usd": -11541848.83,
+      "hype_net_usd": -12035442.85
+    },
     {
       "observed_at": "2026-12-15T10:01:22-05:00",
       "backfilled": false,
