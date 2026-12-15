@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T20:00:37-05:00",
-  "hip3_observed_at": "2026-12-15T00:20:06+00:00",
+  "generated_at": "2026-12-14T21:01:22-05:00",
+  "hip3_observed_at": "2026-12-15T01:20:10+00:00",
   "privacy": "aggregate_cross_asset_k3",
   "accounts_observed": 100,
   "active_accounts": 32,
@@ -9,17 +9,17 @@
     {
       "asset_class": "crypto",
       "label": "Crypto",
-      "net_usd": -128567116.58,
-      "gross_usd": 784859005.34,
-      "tilt": -0.1638,
+      "net_usd": -128159185.84,
+      "gross_usd": 785104473.68,
+      "tilt": -0.1632,
       "markets_shown": 43
     },
     {
       "asset_class": "equities",
       "label": "Equities",
-      "net_usd": 39225000,
-      "gross_usd": 150825000,
-      "tilt": 0.2601,
+      "net_usd": 39200000,
+      "gross_usd": 150350000,
+      "tilt": 0.2607,
       "markets_shown": 10
     },
     {
@@ -27,15 +27,15 @@
       "label": "Commodities",
       "net_usd": 2025000,
       "gross_usd": 33625000,
-      "tilt": 0.0603,
+      "tilt": 0.0599,
       "markets_shown": 2
     },
     {
       "asset_class": "pre_ipo",
       "label": "Pre-IPO",
-      "net_usd": -800000,
-      "gross_usd": 12450000,
-      "tilt": -0.0634,
+      "net_usd": -775000,
+      "gross_usd": 12350000,
+      "tilt": -0.0627,
       "markets_shown": 1
     },
     {
@@ -43,22 +43,22 @@
       "label": "FX & Rates",
       "net_usd": -75000,
       "gross_usd": 2150000,
-      "tilt": -0.0397,
+      "tilt": -0.0395,
       "markets_shown": 0
     }
   ],
   "combined": {
-    "net_usd": -88200000,
-    "gross_usd": 983925000,
-    "tilt": -0.0896
+    "net_usd": -87800000,
+    "gross_usd": 983600000,
+    "tilt": -0.0893
   },
   "markets": [
     {
       "asset": "XYZ100",
       "display_name": "Nasdaq 100",
       "asset_class": "equities",
-      "net_usd": -23950000,
-      "gross_usd": 60600000,
+      "net_usd": -23875000,
+      "gross_usd": 60425000,
       "tilt": -0.4,
       "position_count": 6
     },
@@ -66,8 +66,8 @@
       "asset": "SP500",
       "display_name": "S&P 500",
       "asset_class": "equities",
-      "net_usd": 46225000,
-      "gross_usd": 48275000,
+      "net_usd": 46125000,
+      "gross_usd": 48175000,
       "tilt": 0.96,
       "position_count": 5
     },
@@ -84,17 +84,17 @@
       "asset": "ANT",
       "display_name": "Anthropic",
       "asset_class": "pre_ipo",
-      "net_usd": -2425000,
-      "gross_usd": 9950000,
-      "tilt": -0.24,
+      "net_usd": -2400000,
+      "gross_usd": 9850000,
+      "tilt": -0.25,
       "position_count": 6
     },
     {
       "asset": "GOOGL",
       "display_name": "Alphabet",
       "asset_class": "equities",
-      "net_usd": 8650000,
-      "gross_usd": 9325000,
+      "net_usd": 8625000,
+      "gross_usd": 9300000,
       "tilt": 0.93,
       "position_count": 5
     },
@@ -103,7 +103,7 @@
       "display_name": "Meta",
       "asset_class": "equities",
       "net_usd": 5500000,
-      "gross_usd": 7925000,
+      "gross_usd": 7900000,
       "tilt": 0.7,
       "position_count": 5
     },
@@ -111,8 +111,8 @@
       "asset": "AAPL",
       "display_name": "Apple",
       "asset_class": "equities",
-      "net_usd": -5600000,
-      "gross_usd": 5775000,
+      "net_usd": -5575000,
+      "gross_usd": 5750000,
       "tilt": -0.97,
       "position_count": 4
     },
@@ -121,7 +121,7 @@
       "display_name": "WTI Crude",
       "asset_class": "commodities",
       "net_usd": 4450000,
-      "gross_usd": 4625000,
+      "gross_usd": 4600000,
       "tilt": 0.97,
       "position_count": 3
     },
@@ -138,8 +138,8 @@
       "asset": "SKHX",
       "display_name": "SK Hynix",
       "asset_class": "equities",
-      "net_usd": -2900000,
-      "gross_usd": 2950000,
+      "net_usd": -2825000,
+      "gross_usd": 2900000,
       "tilt": -0.98,
       "position_count": 4
     },
@@ -165,9 +165,9 @@
       "asset": "EWY",
       "display_name": "EWY",
       "asset_class": "equities",
-      "net_usd": 25000,
+      "net_usd": 0,
       "gross_usd": 25000,
-      "tilt": 0.95,
+      "tilt": 0.69,
       "position_count": 3
     }
   ],
