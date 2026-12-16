@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T04:11:11-05:00",
+  "generated_at": "2026-12-16T05:00:53-05:00",
   "privacy": "aggregate_equity_tiers",
   "total_wallets": 100,
   "flat_threshold_usd": 100000,
@@ -15,27 +15,27 @@
     },
     {
       "label": "$250K\u2013$1M",
-      "wallet_count": 40,
-      "short_count": 22,
+      "wallet_count": 41,
+      "short_count": 23,
       "long_count": 18,
       "flat_count": 0,
-      "equity_usd_rounded": 20700000
+      "equity_usd_rounded": 21600000
     },
     {
       "label": "$1M\u2013$5M",
       "wallet_count": 32,
-      "short_count": 16,
-      "long_count": 16,
+      "short_count": 15,
+      "long_count": 17,
       "flat_count": 0,
-      "equity_usd_rounded": 69000000
+      "equity_usd_rounded": 72500000
     },
     {
       "label": "$5M\u2013$25M",
-      "wallet_count": 6,
+      "wallet_count": 5,
       "short_count": 3,
-      "long_count": 3,
+      "long_count": 2,
       "flat_count": 0,
-      "equity_usd_rounded": 66000000
+      "equity_usd_rounded": 62000000
     },
     {
       "label": "$25M+",
@@ -48,15 +48,15 @@
   ],
   "disclosure": "Direction counts are aggregated by equity tier. Equity totals are coarsely rounded and no tier row identifies a wallet.",
   "movement": {
-    "hours": 1.2,
+    "hours": 0.8,
     "accounts_compared": 100,
-    "changed_accounts": 3,
+    "changed_accounts": 4,
     "price_usd_rounded": 1000000,
     "quantity_usd_rounded": 0,
     "unclassified_usd_rounded": 0
   },
   "concentration": {
     "top_five_gross_share_pct_rounded": 35,
-    "gross_active_wallets": 90
+    "gross_active_wallets": 91
   }
 }
