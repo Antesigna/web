@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-18T14:00:49-05:00",
-  "hip3_observed_at": "2026-12-18T18:20:04+00:00",
+  "generated_at": "2026-12-18T15:11:09-05:00",
+  "hip3_observed_at": "2026-12-18T19:20:04+00:00",
   "privacy": "aggregate_cross_asset_k3",
   "accounts_observed": 100,
   "active_accounts": 30,
@@ -9,33 +9,33 @@
     {
       "asset_class": "crypto",
       "label": "Crypto",
-      "net_usd": -49779209.56,
-      "gross_usd": 796937314.95,
-      "tilt": -0.0625,
+      "net_usd": -53461406.09,
+      "gross_usd": 792273276.43,
+      "tilt": -0.0675,
       "markets_shown": 42
     },
     {
       "asset_class": "equities",
       "label": "Equities",
-      "net_usd": 59975000,
-      "gross_usd": 130150000,
-      "tilt": 0.4608,
-      "markets_shown": 8
+      "net_usd": 60025000,
+      "gross_usd": 130250000,
+      "tilt": 0.4609,
+      "markets_shown": 9
     },
     {
       "asset_class": "commodities",
       "label": "Commodities",
-      "net_usd": -1925000,
-      "gross_usd": 31700000,
-      "tilt": -0.0607,
+      "net_usd": -1950000,
+      "gross_usd": 31675000,
+      "tilt": -0.0617,
       "markets_shown": 2
     },
     {
       "asset_class": "pre_ipo",
       "label": "Pre-IPO",
-      "net_usd": -8375000,
-      "gross_usd": 20525000,
-      "tilt": -0.4074,
+      "net_usd": -8800000,
+      "gross_usd": 21050000,
+      "tilt": -0.4178,
       "markets_shown": 1
     },
     {
@@ -43,22 +43,22 @@
       "label": "FX & Rates",
       "net_usd": 150000,
       "gross_usd": 2400000,
-      "tilt": 0.0674,
+      "tilt": 0.0676,
       "markets_shown": 0
     }
   ],
   "combined": {
-    "net_usd": 75000,
-    "gross_usd": 981725000,
-    "tilt": 0.0001
+    "net_usd": -4025000,
+    "gross_usd": 977625000,
+    "tilt": -0.0041
   },
   "markets": [
     {
       "asset": "SP500",
       "display_name": "S&P 500",
       "asset_class": "equities",
-      "net_usd": 32725000,
-      "gross_usd": 64775000,
+      "net_usd": 32700000,
+      "gross_usd": 64750000,
       "tilt": 0.51,
       "position_count": 6
     },
@@ -67,7 +67,7 @@
       "display_name": "Nasdaq 100",
       "asset_class": "equities",
       "net_usd": 12050000,
-      "gross_usd": 26200000,
+      "gross_usd": 26225000,
       "tilt": 0.46,
       "position_count": 5
     },
@@ -75,17 +75,17 @@
       "asset": "ANT",
       "display_name": "Anthropic",
       "asset_class": "pre_ipo",
-      "net_usd": -9650000,
-      "gross_usd": 18325000,
-      "tilt": -0.53,
+      "net_usd": -10100000,
+      "gross_usd": 18850000,
+      "tilt": -0.54,
       "position_count": 8
     },
     {
       "asset": "GOLD",
       "display_name": "Gold",
       "asset_class": "commodities",
-      "net_usd": 2000000,
-      "gross_usd": 18175000,
+      "net_usd": 1950000,
+      "gross_usd": 18200000,
       "tilt": 0.11,
       "position_count": 5
     },
@@ -93,8 +93,8 @@
       "asset": "GOOGL",
       "display_name": "Alphabet",
       "asset_class": "equities",
-      "net_usd": 15050000,
-      "gross_usd": 15750000,
+      "net_usd": 15075000,
+      "gross_usd": 15775000,
       "tilt": 0.95,
       "position_count": 5
     },
@@ -102,8 +102,8 @@
       "asset": "NVDA",
       "display_name": "Nvidia",
       "asset_class": "equities",
-      "net_usd": 7029671.82,
-      "gross_usd": 8520006.98,
+      "net_usd": 7006649.03,
+      "gross_usd": 8492024.15,
       "tilt": 0.8251,
       "position_count": 10
     },
@@ -111,8 +111,8 @@
       "asset": "CL",
       "display_name": "WTI Crude",
       "asset_class": "commodities",
-      "net_usd": 4725000,
-      "gross_usd": 4875000,
+      "net_usd": 4700000,
+      "gross_usd": 4850000,
       "tilt": 0.97,
       "position_count": 3
     },
@@ -142,6 +142,15 @@
       "gross_usd": 1275000,
       "tilt": -0.87,
       "position_count": 4
+    },
+    {
+      "asset": "PURRDAT",
+      "display_name": "PURRDAT",
+      "asset_class": "equities",
+      "net_usd": 1150000,
+      "gross_usd": 1200000,
+      "tilt": 0.96,
+      "position_count": 3
     },
     {
       "asset": "META",
