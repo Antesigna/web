@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T14:00:52-05:00",
-  "hip3_observed_at": "2026-12-22T18:20:03+00:00",
+  "generated_at": "2026-12-22T15:00:38-05:00",
+  "hip3_observed_at": "2026-12-22T19:20:04+00:00",
   "privacy": "aggregate_cross_asset_k3",
   "accounts_observed": 100,
   "active_accounts": 36,
@@ -9,33 +9,33 @@
     {
       "asset_class": "crypto",
       "label": "Crypto",
-      "net_usd": 153275520.35,
-      "gross_usd": 788046679.08,
-      "tilt": 0.1945,
+      "net_usd": 155744766.13,
+      "gross_usd": 795703118.0,
+      "tilt": 0.1957,
       "markets_shown": 33
     },
     {
       "asset_class": "equities",
       "label": "Equities",
-      "net_usd": 83575000,
-      "gross_usd": 190275000,
-      "tilt": 0.4393,
+      "net_usd": 83950000,
+      "gross_usd": 191000000,
+      "tilt": 0.4396,
       "markets_shown": 13
     },
     {
       "asset_class": "commodities",
       "label": "Commodities",
       "net_usd": 4125000,
-      "gross_usd": 33700000,
-      "tilt": 0.1226,
+      "gross_usd": 33725000,
+      "tilt": 0.1221,
       "markets_shown": 2
     },
     {
       "asset_class": "pre_ipo",
       "label": "Pre-IPO",
-      "net_usd": 17175000,
-      "gross_usd": 65700000,
-      "tilt": 0.2615,
+      "net_usd": 17300000,
+      "gross_usd": 66300000,
+      "tilt": 0.2609,
       "markets_shown": 2
     },
     {
@@ -43,22 +43,22 @@
       "label": "FX & Rates",
       "net_usd": 150000,
       "gross_usd": 2400000,
-      "tilt": 0.067,
+      "tilt": 0.0671,
       "markets_shown": 0
     }
   ],
   "combined": {
-    "net_usd": 258325000,
-    "gross_usd": 1080125000,
-    "tilt": 0.2392
+    "net_usd": 261275000,
+    "gross_usd": 1089100000,
+    "tilt": 0.2399
   },
   "markets": [
     {
       "asset": "XYZ100",
       "display_name": "Nasdaq 100",
       "asset_class": "equities",
-      "net_usd": -19075000,
-      "gross_usd": 64250000,
+      "net_usd": -19125000,
+      "gross_usd": 64450000,
       "tilt": -0.3,
       "position_count": 6
     },
@@ -66,8 +66,8 @@
       "asset": "SP500",
       "display_name": "S&P 500",
       "asset_class": "equities",
-      "net_usd": 38700000,
-      "gross_usd": 44225000,
+      "net_usd": 38750000,
+      "gross_usd": 44300000,
       "tilt": 0.88,
       "position_count": 7
     },
@@ -75,9 +75,9 @@
       "asset": "ANT",
       "display_name": "Anthropic",
       "asset_class": "pre_ipo",
-      "net_usd": -3996908.73,
-      "gross_usd": 43437625.33,
-      "tilt": -0.092,
+      "net_usd": -4025865.83,
+      "gross_usd": 43877818.19,
+      "tilt": -0.0918,
       "position_count": 14
     },
     {
@@ -85,7 +85,7 @@
       "display_name": "Gold",
       "asset_class": "commodities",
       "net_usd": -1350000,
-      "gross_usd": 28075000,
+      "gross_usd": 28100000,
       "tilt": -0.05,
       "position_count": 8
     },
@@ -93,8 +93,8 @@
       "asset": "SPCX",
       "display_name": "SpaceX",
       "asset_class": "pre_ipo",
-      "net_usd": 21175000,
-      "gross_usd": 22250000,
+      "net_usd": 21325000,
+      "gross_usd": 22400000,
       "tilt": 0.95,
       "position_count": 6
     },
@@ -102,8 +102,8 @@
       "asset": "NVDA",
       "display_name": "Nvidia",
       "asset_class": "equities",
-      "net_usd": 12813741.26,
-      "gross_usd": 14306469.42,
+      "net_usd": 12873522.06,
+      "gross_usd": 14372986.46,
       "tilt": 0.8957,
       "position_count": 11
     },
@@ -111,8 +111,8 @@
       "asset": "GOOGL",
       "display_name": "Alphabet",
       "asset_class": "equities",
-      "net_usd": 12975000,
-      "gross_usd": 13475000,
+      "net_usd": 13000000,
+      "gross_usd": 13525000,
       "tilt": 0.96,
       "position_count": 6
     },
@@ -120,8 +120,8 @@
       "asset": "SKHX",
       "display_name": "SK Hynix",
       "asset_class": "equities",
-      "net_usd": 6850000,
-      "gross_usd": 8275000,
+      "net_usd": 6875000,
+      "gross_usd": 8325000,
       "tilt": 0.83,
       "position_count": 6
     },
@@ -129,8 +129,8 @@
       "asset": "DRAM",
       "display_name": "DRAM",
       "asset_class": "equities",
-      "net_usd": 7725000,
-      "gross_usd": 7775000,
+      "net_usd": 7775000,
+      "gross_usd": 7825000,
       "tilt": 0.99,
       "position_count": 4
     },
@@ -138,8 +138,8 @@
       "asset": "AMD",
       "display_name": "AMD",
       "asset_class": "equities",
-      "net_usd": 5875000,
-      "gross_usd": 6425000,
+      "net_usd": 5950000,
+      "gross_usd": 6500000,
       "tilt": 0.92,
       "position_count": 3
     },
@@ -156,8 +156,8 @@
       "asset": "MU",
       "display_name": "Micron",
       "asset_class": "equities",
-      "net_usd": 5225000,
-      "gross_usd": 5300000,
+      "net_usd": 5250000,
+      "gross_usd": 5325000,
       "tilt": 0.99,
       "position_count": 3
     },
@@ -166,7 +166,7 @@
       "display_name": "WTI Crude",
       "asset_class": "commodities",
       "net_usd": 4900000,
-      "gross_usd": 5075000,
+      "gross_usd": 5050000,
       "tilt": 0.97,
       "position_count": 3
     },
@@ -183,8 +183,8 @@
       "asset": "PURRDAT",
       "display_name": "PURRDAT",
       "asset_class": "equities",
-      "net_usd": 800000,
-      "gross_usd": 900000,
+      "net_usd": 825000,
+      "gross_usd": 925000,
       "tilt": 0.89,
       "position_count": 3
     },
