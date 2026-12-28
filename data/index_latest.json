@@ -1,87 +1,87 @@
 {
-  "generated_at": "2026-12-28T16:00:51-05:00",
+  "generated_at": "2026-12-28T17:00:35-05:00",
   "cohort_rebalanced_at": "2026-12-28",
   "cohort_rebalanced_timestamp": "2026-12-28T02:21:47-05:00",
-  "index_score": 0.264272,
+  "index_score": 0.262366,
   "cohort_stats": {
-    "net_usd": 103291165.45,
-    "total_equity": 181854946.39,
-    "gross_notional_usd": 887375257.35,
     "active_wallets": 100,
+    "gross_notional_usd": 886926000.13,
+    "total_equity": 181839786.99,
     "total_wallets": 100,
-    "gross_long_usd": 495333211.4,
-    "gross_short_usd": 392042045.95,
-    "L_cohort_total": 4.8796
+    "gross_short_usd": 392139574.33,
+    "net_usd": 102646851.48,
+    "L_cohort_total": 4.8775,
+    "gross_long_usd": 494786425.8
   },
   "assets": [
     {
       "asset": "HYPE",
-      "net_usd": 160556529.89,
+      "net_usd": 160245430.19,
       "tilt": 0.6456,
-      "conv_equity": 0.5643,
+      "conv_equity": 0.5676,
       "position_count": 47
     },
     {
       "asset": "ETH",
-      "net_usd": -32828283.15,
-      "tilt": -0.2652,
-      "conv_equity": -0.3289,
+      "net_usd": -32796644.68,
+      "tilt": -0.2651,
+      "conv_equity": -0.3239,
       "position_count": 36
     },
     {
       "asset": "BTC",
-      "net_usd": 18896854.12,
-      "tilt": 0.0502,
-      "conv_equity": 0.0248,
+      "net_usd": 18370001.01,
+      "tilt": 0.0488,
+      "conv_equity": 0.0281,
       "position_count": 61
     },
     {
       "asset": "ZEC",
-      "net_usd": -13418492.79,
-      "tilt": -0.4754,
-      "conv_equity": -0.4766,
+      "net_usd": -13229910.31,
+      "tilt": -0.4753,
+      "conv_equity": -0.4587,
       "position_count": 27
     },
     {
       "asset": "SOL",
-      "net_usd": -7548410.6,
+      "net_usd": -7536346.04,
       "tilt": -0.8011,
-      "conv_equity": -0.8289,
+      "conv_equity": -0.828,
       "position_count": 14
     },
     {
       "asset": "XRP",
-      "net_usd": -5033535.75,
-      "tilt": -0.4216,
-      "conv_equity": -0.2575,
+      "net_usd": -5033792.14,
+      "tilt": -0.4215,
+      "conv_equity": -0.2498,
       "position_count": 12
     },
     {
       "asset": "LIT",
-      "net_usd": 3625000,
-      "tilt": 0.4108,
-      "conv_equity": 0.0518,
+      "net_usd": 3575000,
+      "tilt": 0.4106,
+      "conv_equity": 0.062,
       "position_count": 8
     },
     {
       "asset": "ADA",
       "net_usd": -2825000,
       "tilt": -0.6693,
-      "conv_equity": -0.6268,
+      "conv_equity": -0.6382,
       "position_count": 5
     },
     {
       "asset": "PUMP",
-      "net_usd": 2175000,
-      "tilt": 0.1752,
-      "conv_equity": 0.3689,
+      "net_usd": 2200000,
+      "tilt": 0.1757,
+      "conv_equity": 0.37,
       "position_count": 8
     },
     {
       "asset": "NEAR",
-      "net_usd": -1872846.16,
+      "net_usd": -1870027.63,
       "tilt": -0.1795,
-      "conv_equity": -0.0261,
+      "conv_equity": -0.0182,
       "position_count": 15
     },
     {
@@ -100,10 +100,17 @@
     },
     {
       "asset": "TRUMP",
-      "net_usd": -1775000,
+      "net_usd": -1800000,
       "tilt": -0.9342,
-      "conv_equity": -0.8382,
+      "conv_equity": -0.8385,
       "position_count": 4
+    },
+    {
+      "asset": "AAVE",
+      "net_usd": -1700000,
+      "tilt": -0.2967,
+      "conv_equity": 0.0537,
+      "position_count": 6
     },
     {
       "asset": "MON",
@@ -113,18 +120,18 @@
       "position_count": 7
     },
     {
-      "asset": "AAVE",
-      "net_usd": -1700000,
-      "tilt": -0.2967,
-      "conv_equity": 0.0495,
-      "position_count": 6
-    },
-    {
       "asset": "DOGE",
       "net_usd": -1275000,
       "tilt": -0.8707,
-      "conv_equity": -0.4448,
+      "conv_equity": -0.4394,
       "position_count": 3
+    },
+    {
+      "asset": "VVV",
+      "net_usd": 1072666.2,
+      "tilt": 0.0797,
+      "conv_equity": -0.1602,
+      "position_count": 14
     },
     {
       "asset": "SUI",
@@ -134,52 +141,45 @@
       "position_count": 4
     },
     {
-      "asset": "VVV",
-      "net_usd": 1047529.38,
-      "tilt": 0.08,
-      "conv_equity": -0.1479,
-      "position_count": 14
-    },
-    {
       "asset": "WLFI",
       "net_usd": -900000,
       "tilt": -0.9732,
-      "conv_equity": -0.9501,
+      "conv_equity": -0.9537,
       "position_count": 4
-    },
-    {
-      "asset": "ZRO",
-      "net_usd": -763002.72,
-      "tilt": -0.7781,
-      "conv_equity": -0.6793,
-      "position_count": 11
     },
     {
       "asset": "GRASS",
       "net_usd": 750000,
       "tilt": 0.6063,
-      "conv_equity": 0.2945,
+      "conv_equity": 0.2916,
       "position_count": 6
+    },
+    {
+      "asset": "ZRO",
+      "net_usd": -755156.99,
+      "tilt": -0.7781,
+      "conv_equity": -0.6758,
+      "position_count": 11
     },
     {
       "asset": "ETHFI",
       "net_usd": 575000,
-      "tilt": 0.7279,
-      "conv_equity": 0.6114,
+      "tilt": 0.728,
+      "conv_equity": 0.6111,
       "position_count": 5
     },
     {
       "asset": "TAO",
       "net_usd": -575000,
-      "tilt": -0.4574,
-      "conv_equity": -0.3181,
+      "tilt": -0.4573,
+      "conv_equity": -0.3103,
       "position_count": 9
     },
     {
       "asset": "UNI",
       "net_usd": -550000,
       "tilt": -0.7838,
-      "conv_equity": -0.7472,
+      "conv_equity": -0.7457,
       "position_count": 4
     },
     {
@@ -200,69 +200,69 @@
       "asset": "XMR",
       "net_usd": -475000,
       "tilt": -0.3221,
-      "conv_equity": -0.3742,
+      "conv_equity": -0.3687,
       "position_count": 7
     },
     {
       "asset": "ARB",
       "net_usd": -375000,
       "tilt": -0.6523,
-      "conv_equity": -0.4536,
+      "conv_equity": -0.4511,
       "position_count": 5
     },
     {
       "asset": "GRAM",
       "net_usd": -300000,
-      "tilt": -0.5253,
-      "conv_equity": -0.2482,
+      "tilt": -0.5254,
+      "conv_equity": -0.2432,
       "position_count": 3
     },
     {
       "asset": "BNB",
       "net_usd": 300000,
-      "tilt": 0.2659,
-      "conv_equity": 0.5307,
+      "tilt": 0.2661,
+      "conv_equity": 0.5324,
       "position_count": 7
     },
     {
       "asset": "PURR",
-      "net_usd": 300000,
+      "net_usd": 275000,
       "tilt": 0.8075,
-      "conv_equity": 0.7982,
+      "conv_equity": 0.8014,
       "position_count": 4
     },
     {
       "asset": "CASHCAT",
       "net_usd": -275000,
       "tilt": -0.9632,
-      "conv_equity": -0.9136,
+      "conv_equity": -0.913,
       "position_count": 3
     },
     {
       "asset": "ENA",
       "net_usd": 250000,
-      "tilt": 0.0907,
-      "conv_equity": 0.0363,
+      "tilt": 0.0906,
+      "conv_equity": 0.0415,
       "position_count": 8
     },
     {
       "asset": "LTC",
       "net_usd": -200000,
       "tilt": -0.2742,
-      "conv_equity": -0.2203,
+      "conv_equity": -0.2115,
       "position_count": 5
     },
     {
       "asset": "MEGA",
       "net_usd": -150000,
       "tilt": -0.3721,
-      "conv_equity": -0.1505,
+      "conv_equity": -0.1465,
       "position_count": 3
     },
     {
       "asset": "OTHER",
-      "net_usd": -4325000,
-      "tilt": -0.7311,
+      "net_usd": -4350000,
+      "tilt": -0.730075,
       "conv_equity": 0.0,
       "position_count": 14
     }
