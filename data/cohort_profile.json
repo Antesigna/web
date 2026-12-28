@@ -1,33 +1,33 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T13:00:37-05:00",
+  "generated_at": "2026-12-28T14:01:22-05:00",
   "privacy": "aggregate_equity_tiers",
   "total_wallets": 100,
   "flat_threshold_usd": 100000,
   "equity_tiers": [
     {
       "label": "< $250K",
-      "wallet_count": 15,
-      "short_count": 9,
+      "wallet_count": 13,
+      "short_count": 7,
       "long_count": 3,
       "flat_count": 3,
-      "equity_usd_rounded": 2400000
+      "equity_usd_rounded": 1900000
     },
     {
       "label": "$250K\u2013$1M",
-      "wallet_count": 47,
-      "short_count": 26,
+      "wallet_count": 50,
+      "short_count": 29,
       "long_count": 20,
       "flat_count": 1,
-      "equity_usd_rounded": 24100000
+      "equity_usd_rounded": 25600000
     },
     {
       "label": "$1M\u2013$5M",
-      "wallet_count": 30,
-      "short_count": 12,
+      "wallet_count": 29,
+      "short_count": 11,
       "long_count": 18,
       "flat_count": 0,
-      "equity_usd_rounded": 68500000
+      "equity_usd_rounded": 66500000
     },
     {
       "label": "$5M\u2013$25M",
@@ -35,7 +35,7 @@
       "short_count": 2,
       "long_count": 6,
       "flat_count": 0,
-      "equity_usd_rounded": 89000000
+      "equity_usd_rounded": 88000000
     },
     {
       "label": "$25M+",
@@ -50,9 +50,9 @@
   "movement": {
     "hours": 1.0,
     "accounts_compared": 100,
-    "changed_accounts": 6,
-    "price_usd_rounded": -1000000,
-    "quantity_usd_rounded": -1000000,
+    "changed_accounts": 4,
+    "price_usd_rounded": 0,
+    "quantity_usd_rounded": 0,
     "unclassified_usd_rounded": 0
   },
   "concentration": {
