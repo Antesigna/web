@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-01T13:01:09-05:00",
-  "hip3_observed_at": "2027-01-01T17:20:09+00:00",
+  "generated_at": "2027-01-01T14:00:52-05:00",
+  "hip3_observed_at": "2027-01-01T18:20:06+00:00",
   "privacy": "aggregate_cross_asset_k3",
   "accounts_observed": 100,
   "active_accounts": 36,
@@ -9,40 +9,40 @@
     {
       "asset_class": "crypto",
       "label": "Crypto",
-      "net_usd": 19324233.16,
-      "gross_usd": 870806992.51,
-      "tilt": 0.0222,
+      "net_usd": 17442896.8,
+      "gross_usd": 859788715.52,
+      "tilt": 0.0203,
       "markets_shown": 35
     },
     {
       "asset_class": "equities",
       "label": "Equities",
       "net_usd": 8775000,
-      "gross_usd": 129700000,
+      "gross_usd": 129625000,
       "tilt": 0.0677,
       "markets_shown": 15
     },
     {
       "asset_class": "commodities",
       "label": "Commodities",
-      "net_usd": 13275000,
-      "gross_usd": 43025000,
-      "tilt": 0.3087,
-      "markets_shown": 2
+      "net_usd": 25975000,
+      "gross_usd": 55700000,
+      "tilt": 0.4661,
+      "markets_shown": 3
     },
     {
       "asset_class": "pre_ipo",
       "label": "Pre-IPO",
       "net_usd": 15075000,
-      "gross_usd": 48925000,
-      "tilt": 0.308,
+      "gross_usd": 48875000,
+      "tilt": 0.3082,
       "markets_shown": 2
     }
   ],
   "combined": {
-    "net_usd": 56475000,
-    "gross_usd": 1092475000,
-    "tilt": 0.0517
+    "net_usd": 67250000,
+    "gross_usd": 1094000000,
+    "tilt": 0.0615
   },
   "markets": [
     {
@@ -58,9 +58,9 @@
       "asset": "ANT",
       "display_name": "Anthropic",
       "asset_class": "pre_ipo",
-      "net_usd": 9790504.13,
-      "gross_usd": 43407371.59,
-      "tilt": 0.2255,
+      "net_usd": 9777966.46,
+      "gross_usd": 43346659.9,
+      "tilt": 0.2256,
       "position_count": 13
     },
     {
@@ -73,11 +73,20 @@
       "position_count": 8
     },
     {
+      "asset": "CL",
+      "display_name": "WTI Crude",
+      "asset_class": "commodities",
+      "net_usd": 17725000,
+      "gross_usd": 17725000,
+      "tilt": 1.0,
+      "position_count": 3
+    },
+    {
       "asset": "NVDA",
       "display_name": "Nvidia",
       "asset_class": "equities",
-      "net_usd": 8273712.31,
-      "gross_usd": 11160971.19,
+      "net_usd": 8269624.45,
+      "gross_usd": 11155555.35,
       "tilt": 0.7413,
       "position_count": 12
     },
